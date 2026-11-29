@@ -1,0 +1,718 @@
+/* ==========================================================================
+   Navroop Lights — Interactive Scene & Lighting Engine
+   ========================================================================== */
+
+.room-section {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  background: var(--bg);
+}
+
+.section-head {
+  margin-bottom: 2.5rem;
+}
+
+.room-frame {
+  position: relative;
+  background: #0a0a0c;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.15);
+}
+
+.room-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.swipe-hint {
+  display: none;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: #d4d4d8;
+  padding: 0.65rem 0;
+  background: #0e0e10;
+}
+
+@media (max-width: 768px) {
+  .swipe-hint {
+    display: block;
+  }
+}
+
+/* Scene Canvas with Container Queries */
+.scene {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  min-width: 640px;
+  aspect-ratio: 16 / 9;
+  user-select: none;
+  background: #08080b;
+}
+
+.scene--studio {
+  aspect-ratio: 1 / 1;
+  min-width: unset;
+  background: radial-gradient(circle at 50% 45%, #23252a 0%, #111317 75%, #090a0d 100%);
+}
+
+.scene__base,
+.scene__shade,
+.scene__lights,
+.scene__fixtures {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene__base {
+  z-index: 1;
+}
+
+.scene__base svg,
+.scene__base .studio,
+.scene__base .studio-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.studio {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 45%, #24262c 0%, #121318 75%, #090a0d 100%);
+}
+
+.scene__shade {
+  z-index: 2;
+  background-color: #060608;
+  pointer-events: none;
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scene__lights {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.scene__fixtures {
+  z-index: 4;
+}
+
+/* Light Layer & Pieces */
+.light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light--wash {
+  mix-blend-mode: screen;
+}
+
+.light--haze {
+  mix-blend-mode: screen;
+}
+
+.light__anim {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  transform: scale(0.72);
+  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light[data-on="true"] .light__anim {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.light[data-on="false"] .light__anim {
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+/* Subtle architectural reflection shimmer on steady lights */
+.light[data-on="true"][data-glow="steady"] .light__anim {
+  animation: lightSteadyShimmer 6s ease-in-out infinite;
+}
+
+@keyframes lightSteadyShimmer {
+  0%, 100% { opacity: 0.94; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.015); }
+}
+
+/* Glow Style Animations */
+.light[data-on="true"][data-glow="breathe"] .light__anim {
+  animation: lightBreathe 4.5s ease-in-out infinite;
+}
+
+.light[data-on="true"][data-glow="pulse"] .light__anim {
+  animation: lightPulse 2.4s ease-in-out infinite;
+}
+
+.light[data-on="true"][data-glow="flicker"] .light__anim {
+  animation: lightFlicker 3.2s ease-in-out infinite;
+}
+
+@keyframes lightBreathe {
+
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes lightPulse {
+
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes lightFlicker {
+
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+
+  22% {
+    opacity: 0.84;
+  }
+
+  45% {
+    opacity: 0.98;
+  }
+
+  68% {
+    opacity: 0.88;
+  }
+
+  85% {
+    opacity: 0.96;
+  }
+}
+
+/* Individual Light Geometry Pieces */
+.piece {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+  height: var(--ph);
+  transform: translate(-50%, -50%);
+  opacity: var(--a, 1);
+  pointer-events: none;
+}
+
+/* Architectural Wall Scallop — sharp parabolic top edge */
+.piece--scallop {
+  transform: translate(-50%, 0);
+  clip-path: polygon(48% 0%, 52% 0%, 100% 100%, 0% 100%);
+  border-radius: 0 0 48% 48%;
+  background: radial-gradient(ellipse 68% 95% at 50% 6%,
+      rgb(var(--c) / 0.96) 0%,
+      rgb(var(--c) / 0.55) 34%,
+      rgb(var(--c) / 0.14) 68%,
+      transparent 94%);
+  filter: blur(8px);
+}
+
+/* Architectural Directional Beam Cone */
+.piece--cone {
+  transform: translate(-50%, 0);
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(to bottom,
+      rgb(var(--c) / 0.82) 0%,
+      rgb(var(--c) / 0.32) 48%,
+      rgb(var(--c) / 0.06) 82%,
+      transparent 100%);
+  filter: blur(9px);
+}
+
+/* Upward Architectural Wall / In-Ground Grazing Beam */
+.piece--up-cone {
+  transform: translate(-50%, 0);
+  clip-path: polygon(0% 0%, 100% 0%, 56% 100%, 44% 100%);
+  background: linear-gradient(to top,
+      rgb(var(--c) / 0.88) 0%,
+      rgb(var(--c) / 0.38) 45%,
+      rgb(var(--c) / 0.08) 80%,
+      transparent 100%);
+  filter: blur(8px);
+}
+
+/* Commercial Linear Profile Optics */
+.piece--linear-bar {
+  border-radius: 999px;
+  background: linear-gradient(to right,
+      transparent 0%,
+      rgb(var(--c) / 0.95) 10%,
+      #ffffff 50%,
+      rgb(var(--c) / 0.95) 90%,
+      transparent 100%);
+  filter: blur(4px);
+}
+
+.piece--linear-cone {
+  transform: translate(-50%, 0);
+  clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(to bottom,
+      rgb(var(--c) / 0.65) 0%,
+      rgb(var(--c) / 0.22) 55%,
+      transparent 100%);
+  filter: blur(11px);
+}
+
+.piece--linear-pool {
+  border-radius: 30% / 50%;
+  background: radial-gradient(ellipse 85% 75% at 50% 50%,
+      rgb(var(--c) / 0.85) 0%,
+      rgb(var(--c) / 0.35) 55%,
+      transparent 85%);
+  filter: blur(14px);
+}
+
+.piece--linear-up {
+  border-radius: 40%;
+  background: radial-gradient(ellipse 85% 65% at 50% 50%,
+      rgb(var(--c) / 0.72) 0%,
+      rgb(var(--c) / 0.2) 60%,
+      transparent 90%);
+  filter: blur(10px);
+}
+
+/* Annular Ring Ceiling Halo */
+.piece--ring-halo {
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+      transparent 24%,
+      rgb(var(--c) / 0.65) 48%,
+      rgb(var(--c) / 0.22) 68%,
+      transparent 84%);
+  filter: blur(10px);
+}
+
+/* Floor & Ceiling Light Pool */
+.piece--pool {
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+      rgb(var(--c) / 0.9) 0%,
+      rgb(var(--c) / 0.45) 45%,
+      transparent 76%);
+  filter: blur(14px);
+}
+
+/* Bright Source Core Orb */
+.piece--orb {
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      #ffffff 0%,
+      rgb(var(--c) / 0.95) 32%,
+      rgb(var(--c) / 0.35) 65%,
+      transparent 85%);
+  filter: blur(5px);
+}
+
+/* Soft Ambient Room Bloom */
+.piece--bloom {
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+      rgb(var(--c) / 0.45) 0%,
+      rgb(var(--c) / 0.15) 48%,
+      transparent 78%);
+  filter: blur(28px);
+}
+
+.piece--sparkles {
+  transform: translate(-50%, -50%);
+}
+
+.piece--sparkles span {
+  position: absolute;
+  width: var(--sz, 0.7cqw);
+  height: var(--sz, 0.7cqw);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgb(var(--c)), 0 0 16px #fff;
+  animation: sparkle 2.6s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes sparkle {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.35);
+    opacity: 1;
+  }
+}
+
+/* Fixture Buttons in Scene */
+.fixture {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: var(--fs, 3cqw);
+  height: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.fixture__cord {
+  position: absolute;
+  bottom: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.fixture__art {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+  transition: transform var(--transition-fast);
+}
+
+/* Emissive SVG elements inside FixtureArt */
+.fixture__art .emit {
+  fill: rgba(255, 255, 255, 0.12);
+  stroke: rgba(255, 255, 255, 0.15);
+  transition: fill 400ms ease, stroke 400ms ease, filter 400ms ease, opacity 400ms ease;
+}
+
+.fixture[data-on="true"] .fixture__art .emit {
+  fill: rgb(var(--c));
+  stroke: rgb(var(--c));
+  filter: drop-shadow(0 0 6px rgb(var(--c)));
+}
+
+.fixture[data-on="true"] .fixture__art .emit--core {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 10px rgb(var(--c)));
+}
+
+.fixture[data-on="true"] .fixture__art .emit--soft {
+  fill: rgb(var(--c) / 0.8);
+}
+
+.fixture:hover .fixture__art {
+  transform: scale(1.08);
+}
+
+.fixture__glow {
+  position: absolute;
+  inset: -35%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--c) / 0.65) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 400ms ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fixture[data-on="true"] .fixture__glow {
+  opacity: 1;
+}
+
+.fixture__hint {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  border: 1px dashed var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  animation: pulse-ring 2.5s infinite;
+}
+
+.scene[data-hints="true"] .fixture__hint {
+  opacity: 0.75;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.25);
+    opacity: 0.2;
+  }
+
+  100% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+}
+
+.fixture__label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+  z-index: 10;
+}
+
+.fixture:hover .fixture__label,
+.fixture:focus-visible .fixture__label {
+  opacity: 1;
+}
+
+.scene--editable .fixture {
+  cursor: grab;
+}
+
+.scene--editable .fixture:active {
+  cursor: grabbing;
+}
+
+.fixture[data-selected="true"] {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+/* Room Controls */
+.room-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--bg-cream);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.light-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.light-chip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.15);
+  transition: all var(--transition-fast);
+}
+
+.light-chip[aria-checked="true"] {
+  background: var(--bg-warm);
+  color: var(--text);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.light-chip[aria-checked="true"] .light-chip__dot {
+  background: rgb(var(--c));
+  box-shadow: 0 0 8px rgb(var(--c));
+}
+
+.room-controls__all {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .scene {
+    min-width: 540px;
+  }
+
+  .room-controls {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .light-chip {
+    flex-shrink: 0;
+  }
+
+  .room-controls__all {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ===== Interactive Room Master Dimmer & CCT Tuner ===== */
+.room-tuner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.room-tuner__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.room-tuner__label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.room-tuner__slider {
+  width: 160px;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.cct-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cct-pill {
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-cream);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cct-pill:hover {
+  border-color: var(--teal);
+  color: var(--teal-dark);
+}
+
+.cct-pill.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .room-tuner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+
+  .room-tuner__group {
+    justify-content: space-between;
+  }
+
+  .room-tuner__slider {
+    width: 100%;
+  }
+
+  .cct-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    padding-bottom: 0.2rem;
+    scrollbar-width: none;
+  }
+
+  .cct-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cct-pill {
+    flex-shrink: 0;
+  }
+}
+
+
+.scene--daylight .studio {
+  background: radial-gradient(circle at 50% 45%, #faf6f0 0%, #f1ebe2 75%, #e6ded2 100%);
+}
+
+.scene--daylight .fixture__art .emit {
+  fill: transparent !important;
+  stroke: transparent !important;
+  filter: none !important;
+  opacity: 0 !important;
+}
