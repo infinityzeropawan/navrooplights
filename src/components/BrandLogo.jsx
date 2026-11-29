@@ -9,7 +9,7 @@ export default function BrandLogo({ dark = false, size = 40 }) {
       />
       <span className="brand__text">
         <span className="brand__name" style={dark ? { color: '#ffffff' } : undefined}>
-          NavRoop
+          NavRoop{' '}
         </span>
         <span className="brand__tagline">Lights</span>
       </span>

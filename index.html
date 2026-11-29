@@ -12,11 +12,15 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://navrooplights.com/" />
 
-    <!-- Favicon & App Icons -->
-    <link rel="icon" type="image/png" href="/images/logo-symbol.png" />
-    <link rel="apple-touch-icon" href="/images/logo-symbol.png" />
+    <!-- Favicon & App Icons (1:1 Square, multiples of 48px for Google Search) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Open Graph / Facebook / WhatsApp -->
+    <meta name="application-name" content="NavRoop Lights" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NavRoop Lights" />
     <meta property="og:url" content="https://navrooplights.com/" />
@@ -40,8 +44,13 @@
             "@type": "HomeGoodsStore",
             "@id": "https://navrooplights.com/#business",
             "name": "NavRoop Lights",
-            "url": "https://navrooplights.com",
-            "logo": "https://navrooplights.com/images/logo-clean.png",
+            "url": "https://navrooplights.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://navrooplights.com/images/logo-clean.png",
+              "width": 1000,
+              "height": 1000
+            },
             "image": "https://navrooplights.com/images/cat-indoor.jpg",
             "description": "Architectural LED lighting, recessed downlights, 48V magnetic track systems, linear profiles, outdoor facade & bollard lights, and bespoke chandeliers.",
             "telephone": "+91-81141-43636",
@@ -76,8 +85,9 @@
           {
             "@type": "WebSite",
             "@id": "https://navrooplights.com/#website",
-            "url": "https://navrooplights.com",
+            "url": "https://navrooplights.com/",
             "name": "NavRoop Lights",
+            "alternateName": ["NavRoop", "NavRoop Lights Varanasi"],
             "publisher": {
               "@id": "https://navrooplights.com/#business"
             }
