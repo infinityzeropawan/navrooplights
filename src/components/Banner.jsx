@@ -35,7 +35,6 @@ export default function Banner() {
               alt="NavRoop Lights"
               className="hero-logo-img"
             />
-            <span className="hero-logo-stage__sub">LIGHTS</span>
           </div>
         </div>
       </div>

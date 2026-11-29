@@ -156,7 +156,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 2rem;
+  padding: 1.25rem;
   border-radius: 28px;
   background: #ffffff;
   box-shadow:
@@ -184,7 +184,7 @@
 }
 
 .hero-logo-img {
-  width: min(280px, 64vw);
+  width: min(310px, 68vw);
   height: auto;
   display: block;
   opacity: 0;
@@ -430,11 +430,11 @@
   }
 
   .hero-logo-stage {
-    padding: 1.25rem 1.5rem;
+    padding: 1rem;
   }
 
   .hero-logo-img {
-    width: min(230px, 58vw);
+    width: min(250px, 62vw);
   }
 }
 
