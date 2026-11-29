@@ -49,7 +49,7 @@ export default function Footer() {
             <h4>Contact Us</h4>
             <ul>
               <li><a href="tel:+918114143636">+91 81141 43636</a></li>
-              <li><a href="mailto:navroop.co@gmail.com">navroop.co@gmail.com</a></li>
+              <li><a href="mailto:support@navrooplights.com">support@navrooplights.com</a></li>
               <li>
                 <a href={WA_URL} target="_blank" rel="noopener noreferrer">
                   WhatsApp Enquiry

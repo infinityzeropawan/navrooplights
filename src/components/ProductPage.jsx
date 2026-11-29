@@ -105,7 +105,7 @@ export default function ProductPage({ productId }) {
       `GSTIN    : 09IJVPM5409P1ZZ`,
       `Delivery : Pan-India`,
       `Phone/WA : +91 81141 43636`,
-      `Email    : navroop.co@gmail.com`,
+      `Email    : support@navrooplights.com`,
       `Instagram: @navroop.co`,
     ].join('\n');
 
