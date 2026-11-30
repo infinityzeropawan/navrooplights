@@ -3,24 +3,14 @@ import AnimatedLogo, { LOGO_MODES } from './AnimatedLogo.jsx';
 
 export default function Banner() {
   const [modeIndex, setModeIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [replayKey, setReplayKey] = useState(0);
-
   const current = LOGO_MODES[modeIndex];
 
   useEffect(() => {
-    if (!autoPlay) return;
     const t = setTimeout(() => {
       setModeIndex((i) => (i + 1) % LOGO_MODES.length);
     }, current.duration);
     return () => clearTimeout(t);
-  }, [modeIndex, autoPlay, current.duration]);
-
-  const selectMode = (idx) => {
-    setAutoPlay(false);
-    setModeIndex(idx);
-    setReplayKey((k) => k + 1);
-  };
+  }, [modeIndex, current.duration]);
 
   return (
     <section className="hero-banner" aria-label="NavRoop Lights — Architectural Lighting Solutions">
@@ -49,34 +39,15 @@ export default function Banner() {
           </div>
         </div>
 
-        <div className="hero-banner__visual" style={{ flexDirection: 'column', gap: '0.5rem' }}>
-          <div
-            className="hero-logo-stage"
-            onClick={() => setReplayKey((k) => k + 1)}
-            title="Click to replay logo animation"
-            style={{ cursor: 'pointer' }}
-          >
+        <div className="hero-banner__visual">
+          <div className="hero-logo-stage">
             <div className="hero-logo-stage__glow" aria-hidden="true" />
-            <div className="hero-logo-stage__ring" aria-hidden="true" />
             <AnimatedLogo
               mode={current.id}
-              size={175}
+              size={205}
               showWordmark
-              replayKey={replayKey}
+              dark
             />
-          </div>
-
-          <div className="hero-motion-pills" role="group" aria-label="Logo animation styles">
-            {LOGO_MODES.map((m, idx) => (
-              <button
-                key={m.id}
-                type="button"
-                className={`hero-motion-pill${idx === modeIndex ? ' is-active' : ''}`}
-                onClick={() => selectMode(idx)}
-              >
-                {m.label}
-              </button>
-            ))}
           </div>
         </div>
       </div>
