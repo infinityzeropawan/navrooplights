@@ -17,6 +17,7 @@ import ProjectsSection from './components/ProjectsSection.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import ClientsSection from './components/ClientsSection.jsx';
 import TestimonialsSection from './components/TestimonialsSection.jsx';
+import ConsultationCTA from './components/ConsultationCTA.jsx';
 import InsightsSection from './components/InsightsSection.jsx';
 import ProductDetail from './components/ProductDetail.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
@@ -87,13 +88,13 @@ export default function Site() {
 
     if (route === '/insights') return <InsightsSection />;
 
-    // Default Home Page ('/')
+    // Default Home Page ('/') — Narrative Flow: Luxury Hero -> Vision -> Pillars -> Day/Night -> Categories -> Interactive Simulator -> Projects -> Brands -> About -> Testimonials -> Consultation CTA
     return (
       <>
         <Banner />
+        <VisionSection />
         <PillarsSection />
         <DayNightCompareSection />
-        <VisionSection />
         <LightingCategoriesSection />
         <RoomSection />
         <ProjectsSection />
@@ -101,6 +102,7 @@ export default function Site() {
         <AboutSection />
         <ClientsSection />
         <TestimonialsSection />
+        <ConsultationCTA />
       </>
     );
   };

@@ -59,7 +59,8 @@ function ProductCard({ fixture: f, index, inSelection }) {
         <h3 className="card__title">
           <a href={productUrl} className="card__title-link">{f.name}</a>
         </h3>
-        <p className="muted small" style={{ margin: '0.2rem 0 0.45rem' }}>
+        {f.description && <p className="card__desc">{f.description}</p>}
+        <p className="muted small" style={{ margin: '0.35rem 0 0.45rem' }}>
           {f.specs.dimensions} · {f.specs.lumens} lm · CRI {f.specs.cri}+
         </p>
         <p className="card__price">{formatPrice(f.price, f.currency)}</p>

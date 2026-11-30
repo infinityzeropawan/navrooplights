@@ -7,17 +7,28 @@
   position: relative;
   background: var(--hero-gradient);
   overflow: hidden;
-  min-height: 85vh;
+  min-height: 82vh;
   display: flex;
   align-items: center;
+}
+
+.hero-banner__backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/products/chandelier-crystal.jpg');
+  background-size: cover;
+  background-position: center right;
+  opacity: 0.16;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
 }
 
 .hero-banner__beams {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 50% 60% at 74% 35%, rgba(232, 184, 90, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 45% 55% at 25% 75%, rgba(42, 157, 143, 0.16) 0%, transparent 70%);
+    radial-gradient(ellipse 52% 64% at 76% 36%, rgba(232, 184, 90, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 58% at 24% 72%, rgba(42, 157, 143, 0.2) 0%, transparent 72%);
   pointer-events: none;
 }
 
@@ -109,12 +120,12 @@
 
 .hero-banner__serif {
   font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  font-size: clamp(2.5rem, 4.4vw, 4.25rem);
   font-weight: 500;
   color: #ffffff;
-  line-height: 1.15;
-  padding-bottom: 0.05em;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
+  padding-bottom: 0.04em;
+  letter-spacing: -0.015em;
 }
 
 .hero-banner__subtitle {
@@ -2613,4 +2624,39 @@
   .pdp-spec-table {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ===== Card 2-Line Description & Consultation CTA ===== */
+.card__desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0.3rem 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.consultation-cta {
+  background: var(--hero-gradient);
+  color: #ffffff;
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.consultation-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.consultation-cta__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
 }

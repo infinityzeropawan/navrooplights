@@ -14,27 +14,28 @@ export default function Banner() {
 
   return (
     <section className="hero-banner" aria-label="NavRoop Lights — Architectural Lighting Solutions">
+      <div className="hero-banner__backdrop" aria-hidden="true" />
       <div className="hero-banner__beams" aria-hidden="true" />
       <div className="container hero-banner__inner">
         <div className="hero-banner__content">
-          <span className="hero-banner__eyebrow">Architectural · Commercial · Statement</span>
+          <span className="hero-banner__eyebrow">Decorative · Architectural · Commercial</span>
 
           <h1 className="hero-banner__title">
-            <span className="hero-banner__serif hero-stagger-1">Illuminate</span>
-            <span className="hero-banner__serif hero-stagger-2">Every Space</span>
+            <span className="hero-banner__serif hero-stagger-1">Illuminate Every Space.</span>
+            <span className="hero-banner__serif hero-stagger-2">Define Every Experience.</span>
           </h1>
           <p className="hero-banner__subtitle hero-stagger-3">NavRoop Lights — Architectural LED</p>
 
           <p className="hero-banner__desc hero-stagger-4">
-            Precision recessed downlights, anti-glare COB spotlights, linear architectural profiles, and statement luminaires — engineered to shape light across modern interiors.
+            Discover architectural lighting solutions that transform ordinary spaces into extraordinary experiences — from K9 crystal chandeliers and 48V magnetic tracks to commercial linear systems.
           </p>
 
           <div className="hero-banner__actions hero-stagger-5">
             <a href="#/products" className="btn btn--primary btn--lg">
-              Explore Products
+              Explore Lighting Collection →
             </a>
             <a href="#/showroom" className="btn btn--outline-light btn--lg">
-              Interactive Showroom →
+              Open Live Simulator
             </a>
           </div>
         </div>
