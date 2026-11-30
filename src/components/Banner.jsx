@@ -27,7 +27,7 @@ export default function Banner() {
           <p className="hero-banner__subtitle hero-stagger-3">NavRoop Lights — Architectural LED</p>
 
           <p className="hero-banner__desc hero-stagger-4">
-            Discover architectural lighting solutions that transform ordinary spaces into extraordinary experiences — from K9 crystal chandeliers and 48V magnetic tracks to commercial linear systems.
+            Architectural lighting solutions — from K9 crystal chandeliers and 48V magnetic tracks to commercial linear systems.
           </p>
 
           <div className="hero-banner__actions hero-stagger-5">
@@ -45,7 +45,7 @@ export default function Banner() {
             <div className="hero-logo-stage__glow" aria-hidden="true" />
             <AnimatedLogo
               mode={current.id}
-              size={205}
+              size={175}
               showWordmark
               dark
             />
