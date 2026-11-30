@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <rect width="1080" height="1080" fill="#ffffff" />
+  <defs>
+    <linearGradient id="grad-left-outer" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#37648B" />
+      <stop offset="100%" stop-color="#48779D" />
+    </linearGradient>
+    <linearGradient id="grad-left-upper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3FA8C5" />
+      <stop offset="55%" stop-color="#32839B" />
+      <stop offset="100%" stop-color="#225B72" />
+    </linearGradient>
+    <linearGradient id="grad-center-left" x1="50%" y1="0%" x2="30%" y2="100%">
+      <stop offset="0%" stop-color="#34ACA8" />
+      <stop offset="55%" stop-color="#2B848C" />
+      <stop offset="100%" stop-color="#1E5568" />
+    </linearGradient>
+    <linearGradient id="grad-right-petal" x1="70%" y1="0%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#9AD7E0" />
+      <stop offset="55%" stop-color="#4FAECD" />
+      <stop offset="100%" stop-color="#0F6BB3" />
+    </linearGradient>
+    <linearGradient id="grad-center-right-k" x1="45%" y1="0%" x2="65%" y2="100%">
+      <stop offset="0%" stop-color="#F6C344" />
+      <stop offset="16%" stop-color="#D7CF78" />
+      <stop offset="34%" stop-color="#9AD2B5" />
+      <stop offset="52%" stop-color="#65C1CD" />
+      <stop offset="74%" stop-color="#3892C2" />
+      <stop offset="100%" stop-color="#146AA8" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(40, 20)">
+    <path fill="url(#grad-left-outer)" d="M 200 336 C 180 540 215 765 448 806 C 285 735 235 585 260 378 Z" />
+    <path fill="url(#grad-left-upper)" d="M 110 285 C 225 260 325 320 361 430 L 377 568 C 330 455 265 370 200 336 C 175 312 145 298 110 285 Z" />
+    <path fill="url(#grad-center-left)" d="M 517 86 L 528 148 C 405 315 398 505 480 648 L 470 715 C 330 570 320 275 517 86 Z" />
+    <path fill="url(#grad-right-petal)" d="M 795 260 C 875 430 845 625 695 718 C 792 600 812 448 768 328 C 722 358 692 412 680 456 C 670 365 715 295 795 260 Z" />
+    <path fill="url(#grad-center-right-k)" d="M 532 70 L 517 86 L 528 148 C 618 312 615 498 480 648 C 448 788 475 892 571 962 C 528 902 512 835 514 769 C 650 795 692 1045 900 932 C 735 948 698 818 614 755 C 685 745 702 690 682 656 C 662 622 605 645 568 690 C 612 666 655 656 658 682 C 655 718 575 745 524 726 C 615 620 715 330 532 70 Z" />
+  </g>
+</svg>
