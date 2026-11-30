@@ -26,8 +26,36 @@ export default function QuoteModal() {
   }, [quote?.items, fixtures]);
 
   const total = items.reduce((sum, r) => sum + r.f.price * r.qty, 0);
+  const currency = items[0]?.f.currency || 'INR';
 
   if (!quote?.open) return null;
+
+  const buildWhatsAppUrl = (refId = '') => {
+    const lines = [
+      `*NavRoop Lights — Quotation Enquiry${refId ? ` (${refId})` : ''}*`,
+      `Name: ${form.name || 'Customer'}`,
+      `Email: ${form.email || 'Not provided'}`,
+      `Phone: ${form.phone || 'Not provided'}`,
+      `Project: ${form.projectType}`,
+    ];
+    if (items.length) {
+      lines.push('', '*Fixtures:*');
+      for (const { qty, f } of items) {
+        lines.push(`• ${f.name} (${f.sku || f.id}, ${f.colorTemp}K) × ${qty} = ${formatPrice(f.price * qty, f.currency)}`);
+      }
+      lines.push(`*Indicative Total:* ${formatPrice(total, currency)}`);
+    }
+    if (form.notes) lines.push('', `Notes: ${form.notes}`);
+    return `https://wa.me/918114143636?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const handleWhatsApp = () => {
+    if (!form.name) {
+      showToast('Please enter your name first');
+      return;
+    }
+    window.open(buildWhatsAppUrl(success || ''), '_blank', 'noopener,noreferrer');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -48,12 +76,12 @@ export default function QuoteModal() {
           colorTemp: i.f.colorTemp,
         })),
         total,
-        currency: items[0]?.f.currency || 'USD',
+        currency,
         date: new Date().toISOString(),
       };
       const res = await submitQuote(payload);
-      setSuccess(res?.id || `QT-${Date.now().toString(36).toUpperCase()}`);
-      showToast('Quote request sent successfully!');
+      setSuccess(res?.id || `NR-${Date.now().toString(36).toUpperCase()}`);
+      showToast('Quote request sent to support@navrooplights.com!');
     } catch (err) {
       showToast(err.message || 'Failed to submit quote');
     } finally {
@@ -91,11 +119,21 @@ export default function QuoteModal() {
               Reference: <strong>{success}</strong>
             </p>
             <p className="muted">
-              Thank you, {form.name}. Our architectural lighting team will review your specifications and contact you at {form.email} within 24 hours.
+              Thank you, {form.name}. Your specification enquiry has been emailed to <strong>support@navrooplights.com</strong> and a confirmation was sent to {form.email}.
             </p>
-            <button type="button" className="btn btn--primary btn--lg" onClick={handleClose}>
-              Done
-            </button>
+            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <a
+                href={buildWhatsAppUrl(success)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--ghost btn--lg"
+              >
+                Also Send on WhatsApp
+              </a>
+              <button type="button" className="btn btn--primary btn--lg" onClick={handleClose}>
+                Done
+              </button>
+            </div>
           </div>
         ) : (
           <form className="quote-form" onSubmit={handleSubmit}>
@@ -119,7 +157,7 @@ export default function QuoteModal() {
               </ul>
               <div className="quote-summary__total">
                 <span>Indicative Total:</span>
-                <strong>{formatPrice(total, items[0]?.f.currency || 'USD')}</strong>
+                <strong>{formatPrice(total, currency)}</strong>
               </div>
             </div>
 
@@ -181,12 +219,15 @@ export default function QuoteModal() {
               </label>
             </div>
 
-            <div className="modal__actions">
+            <div className="modal__actions" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
               <button type="button" className="btn btn--ghost" onClick={handleClose}>
                 Cancel
               </button>
+              <button type="button" className="btn btn--ghost" onClick={handleWhatsApp}>
+                Send via WhatsApp
+              </button>
               <button type="submit" className="btn btn--primary btn--lg" disabled={loading}>
-                {loading ? 'Submitting…' : 'Submit Specification Request'}
+                {loading ? 'Sending Email…' : 'Submit via Email'}
               </button>
             </div>
           </form>
