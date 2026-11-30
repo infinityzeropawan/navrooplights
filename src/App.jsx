@@ -1,10 +1,7 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useHashRoute } from './hooks/useHashRoute.js';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
 import Site from './Site.jsx';
-
-// Admin code is split into its own chunk, so visitors never download it.
-const AdminPanel = lazy(() => import('./admin/AdminPanel.jsx'));
 
 export default function App() {
   const route = useHashRoute();
@@ -15,14 +12,13 @@ export default function App() {
     document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
   }, [reduced]);
 
-  useEffect(() => window.scrollTo(0, 0), [route]);
+  useEffect(() => {
+    if (route.startsWith('/admin')) {
+      window.location.replace('/admin.html');
+      return;
+    }
+    window.scrollTo(0, 0);
+  }, [route]);
 
-  if (route.startsWith('/admin')) {
-    return (
-      <Suspense fallback={<div className="page-loading">Loading design panel…</div>}>
-        <AdminPanel />
-      </Suspense>
-    );
-  }
   return <Site />;
 }

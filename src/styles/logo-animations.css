@@ -1,0 +1,422 @@
+/* =========================================================
+   NAVROOP LIGHTS — 6-MODE SVG LOGO ANIMATION SYSTEM
+   ========================================================= */
+
+.nl-logo-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nl-svg {
+  display: block;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.nl-svg .petal,
+.nl-svg .stroke-path,
+.nl-svg .logo-wrap,
+.nl-svg .fx-ring,
+.nl-svg .fx-seed,
+.nl-svg .shimmer-bar {
+  transform-box: view-box;
+}
+
+.nl-svg .stroke-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 7;
+  opacity: 0;
+}
+
+.nl-svg .fx-ring,
+.nl-svg .fx-seed {
+  opacity: 0;
+  fill: none;
+}
+
+/* Wordmark under Hero / About SVG */
+.nl-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  user-select: none;
+}
+
+.nl-wordmark__name {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #1f2428;
+}
+
+.nl-wordmark--dark .nl-wordmark__name {
+  color: #ffffff;
+}
+
+.nl-wordmark__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: #e6b865;
+  text-transform: uppercase;
+}
+
+.nl-wordmark__line {
+  width: 34px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(230, 184, 101, 0.35), #e6b865);
+}
+
+.nl-wordmark__line--right {
+  background: linear-gradient(90deg, #e6b865, rgba(230, 184, 101, 0.35));
+}
+
+.nl-wordmark__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e6b865;
+}
+
+/* Subtle Hero mode switcher pills */
+.hero-motion-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(16, 36, 56, 0.05);
+  border: 1px solid rgba(20, 106, 168, 0.12);
+}
+
+.hero-motion-pill {
+  border: none;
+  background: transparent;
+  color: var(--muted, #5d738a);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hero-motion-pill:hover {
+  color: var(--text, #102438);
+}
+
+.hero-motion-pill.is-active {
+  background: linear-gradient(135deg, #146aa8, #34aca8);
+  color: #ffffff;
+}
+
+/* Wait state before scroll-into-view */
+.nl-svg.is-waiting .petal {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------
+   MODE 1: CINEMATIC DRAW & BLOOM
+   --------------------------------------------------------- */
+.nl-svg.mode-cinematic .stroke-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  opacity: 1;
+}
+
+.nl-svg.mode-cinematic .s-crk { animation: nlDrawFade 3.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards; }
+.nl-svg.mode-cinematic .s-cl  { animation: nlDrawFade 2.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards; }
+.nl-svg.mode-cinematic .s-lu  { animation: nlDrawFade 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.9s forwards; }
+.nl-svg.mode-cinematic .s-lo  { animation: nlDrawFade 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.2s forwards; }
+.nl-svg.mode-cinematic .s-rp  { animation: nlDrawFade 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.4s forwards; }
+
+.nl-svg.mode-cinematic .petal { opacity: 0; }
+.nl-svg.mode-cinematic .p-crk { transform-origin: 540px 800px; animation: nlFillRevealUp 2.2s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards; }
+.nl-svg.mode-cinematic .p-cl  { transform-origin: 480px 680px; animation: nlFillRevealLeft 2.0s cubic-bezier(0.22, 1, 0.36, 1) 2.5s forwards; }
+.nl-svg.mode-cinematic .p-lu  { transform-origin: 360px 520px; animation: nlFillRevealLeft 1.9s cubic-bezier(0.22, 1, 0.36, 1) 2.8s forwards; }
+.nl-svg.mode-cinematic .p-lo  { transform-origin: 440px 800px; animation: nlFillRevealLeft 1.9s cubic-bezier(0.22, 1, 0.36, 1) 3.0s forwards; }
+.nl-svg.mode-cinematic .p-rp  { transform-origin: 695px 710px; animation: nlFillRevealRight 1.9s cubic-bezier(0.22, 1, 0.36, 1) 3.1s forwards; }
+
+.nl-svg.mode-cinematic .shimmer-bar {
+  animation: nlShimmerSweep 3.2s ease-in-out 4.3s infinite;
+}
+
+.nl-svg.mode-cinematic .logo-wrap {
+  animation: nlBreatheFloat 5s ease-in-out 4.8s infinite alternate;
+}
+
+/* ---------------------------------------------------------
+   MODE 2: SACRED MEDITATIVE LOTUS UNFURL
+   --------------------------------------------------------- */
+.nl-svg.mode-lotus .fx-seed {
+  transform-origin: 515px 720px;
+  animation: nlSeedPulse 2.4s ease-out 0s forwards;
+}
+
+.nl-svg.mode-lotus .petal { opacity: 0; }
+.nl-svg.mode-lotus .p-crk { transform-origin: 530px 920px; animation: nlLotusRise 3.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards; }
+.nl-svg.mode-lotus .p-cl  { transform-origin: 480px 680px; animation: nlLotusUnfoldL 3.2s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards, nlSwayL 5.5s ease-in-out 4.8s infinite alternate; }
+.nl-svg.mode-lotus .p-rp  { transform-origin: 695px 715px; animation: nlLotusUnfoldR 3.0s cubic-bezier(0.16, 1, 0.3, 1) 1.8s forwards, nlSwayR 5.5s ease-in-out 4.8s infinite alternate; }
+.nl-svg.mode-lotus .p-lu  { transform-origin: 365px 540px; animation: nlLotusUnfoldWideL 3.0s cubic-bezier(0.16, 1, 0.3, 1) 2.2s forwards, nlSwayL 6s ease-in-out 5.2s infinite alternate; }
+.nl-svg.mode-lotus .p-lo  { transform-origin: 445px 800px; animation: nlLotusUnfoldWideL 2.9s cubic-bezier(0.16, 1, 0.3, 1) 2.6s forwards; }
+
+.nl-svg.mode-lotus .shimmer-bar {
+  animation: nlShimmerSweep 4s ease-in-out 4.2s infinite;
+}
+
+.nl-svg.mode-lotus .logo-wrap {
+  animation: nlBreatheFloat 6s ease-in-out 4.6s infinite alternate;
+}
+
+/* ---------------------------------------------------------
+   MODE 3: OCEAN WAVE & WATER RIPPLE
+   --------------------------------------------------------- */
+.nl-svg.mode-ripple .fx-ring.r1 {
+  transform-origin: 515px 730px;
+  animation: nlWaterRing 2.6s cubic-bezier(0.1, 0.7, 0.2, 1) 0.1s forwards;
+}
+.nl-svg.mode-ripple .fx-ring.r2 {
+  transform-origin: 515px 730px;
+  animation: nlWaterRing 2.6s cubic-bezier(0.1, 0.7, 0.2, 1) 0.55s forwards;
+}
+
+.nl-svg.mode-ripple .petal { opacity: 0; }
+.nl-svg.mode-ripple .p-lo  { transform-origin: 320px 600px; animation: nlWaveElastic 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards, nlWaveBob 3.2s ease-in-out 2.5s infinite; }
+.nl-svg.mode-ripple .p-lu  { transform-origin: 250px 400px; animation: nlWaveElastic 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s forwards, nlWaveBob 3.2s ease-in-out 2.8s infinite; }
+.nl-svg.mode-ripple .p-cl  { transform-origin: 430px 450px; animation: nlWaveElastic 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s forwards, nlWaveBob 3.2s ease-in-out 3.1s infinite; }
+.nl-svg.mode-ripple .p-crk { transform-origin: 580px 550px; animation: nlWaveElastic 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s forwards, nlWaveBob 3.2s ease-in-out 3.4s infinite; }
+.nl-svg.mode-ripple .p-rp  { transform-origin: 760px 500px; animation: nlWaveElastic 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.8s forwards, nlWaveBob 3.2s ease-in-out 3.7s infinite; }
+
+.nl-svg.mode-ripple .shimmer-bar {
+  animation: nlShimmerSweep 3.4s ease-in-out 2.8s infinite;
+}
+
+/* ---------------------------------------------------------
+   MODE 4: MAGNETIC VORTEX ASSEMBLE
+   --------------------------------------------------------- */
+.nl-svg.mode-vortex .petal { opacity: 0; }
+.nl-svg.mode-vortex .p-lo  { transform-origin: 500px 540px; animation: nlVortexLo 2.8s cubic-bezier(0.19, 1, 0.22, 1) 0.2s forwards; }
+.nl-svg.mode-vortex .p-lu  { transform-origin: 500px 540px; animation: nlVortexLu 2.8s cubic-bezier(0.19, 1, 0.22, 1) 0.45s forwards; }
+.nl-svg.mode-vortex .p-cl  { transform-origin: 500px 540px; animation: nlVortexCl 2.8s cubic-bezier(0.19, 1, 0.22, 1) 0.7s forwards; }
+.nl-svg.mode-vortex .p-rp  { transform-origin: 500px 540px; animation: nlVortexRp 2.8s cubic-bezier(0.19, 1, 0.22, 1) 0.95s forwards; }
+.nl-svg.mode-vortex .p-crk { transform-origin: 500px 540px; animation: nlVortexCrk 3.0s cubic-bezier(0.19, 1, 0.22, 1) 1.15s forwards; }
+
+.nl-svg.mode-vortex .fx-ring.r1 {
+  transform-origin: 500px 540px;
+  animation: nlVortexImpact 2.0s ease-out 3.7s forwards;
+}
+
+.nl-svg.mode-vortex .logo-wrap {
+  transform-origin: 500px 540px;
+  animation: nlImpactBounce 1.2s ease-out 3.7s forwards, nlBreatheFloat 5s ease-in-out 5.0s infinite alternate;
+}
+
+.nl-svg.mode-vortex .shimmer-bar {
+  animation: nlShimmerSweep 3.2s ease-in-out 4.1s infinite;
+}
+
+/* ---------------------------------------------------------
+   MODE 5: CONTINUOUS NEON LINE TRACE
+   --------------------------------------------------------- */
+.nl-svg.mode-neon .petal {
+  animation: nlNeonFillPulse 8s ease-in-out infinite;
+}
+
+.nl-svg.mode-neon .stroke-path {
+  opacity: 1;
+  stroke-width: 9;
+  stroke-dasharray: 260 740;
+  stroke-dashoffset: 0;
+}
+
+.nl-svg.mode-neon .s-crk { animation: nlNeonTrace 4.2s linear infinite; }
+.nl-svg.mode-neon .s-cl  { animation: nlNeonTrace 3.6s linear -0.8s infinite; }
+.nl-svg.mode-neon .s-lu  { animation: nlNeonTrace 3.2s linear -1.5s infinite; }
+.nl-svg.mode-neon .s-lo  { animation: nlNeonTrace 3.2s linear -2.1s infinite; }
+.nl-svg.mode-neon .s-rp  { animation: nlNeonTrace 3.4s linear -1.2s infinite; }
+
+.nl-svg.mode-neon .logo-wrap {
+  animation: nlBreatheFloat 6s ease-in-out infinite alternate;
+}
+
+/* ---------------------------------------------------------
+   MODE 6: AMBIENT SHIMMER & BREATHE (Navbar / Compact)
+   --------------------------------------------------------- */
+.nl-svg.mode-shimmer .petal {
+  opacity: 1;
+}
+
+.nl-svg.mode-shimmer .shimmer-bar {
+  animation: nlShimmerSweep 4.2s ease-in-out 0.6s infinite;
+}
+
+.nl-svg.mode-shimmer .logo-wrap {
+  animation: nlBreatheFloat 5s ease-in-out infinite alternate;
+}
+
+/* Reduced motion accessibility */
+[data-motion="reduced"] .nl-svg *,
+[data-motion="reduced"] .nl-svg .petal,
+[data-motion="reduced"] .nl-svg .logo-wrap {
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-motion="reduced"] .nl-svg .petal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-motion="reduced"] .nl-svg .stroke-path,
+[data-motion="reduced"] .nl-svg .fx-ring,
+[data-motion="reduced"] .nl-svg .fx-seed {
+  opacity: 0 !important;
+}
+
+/* =========================================================
+   KEYFRAMES
+   ========================================================= */
+@keyframes nlDrawFade {
+  0%   { stroke-dashoffset: 1000; opacity: 1; }
+  72%  { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes nlFillRevealUp {
+  0%   { opacity: 0; transform: translateY(36px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes nlFillRevealLeft {
+  0%   { opacity: 0; transform: rotate(12deg) scale(0.88); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes nlFillRevealRight {
+  0%   { opacity: 0; transform: rotate(-14deg) scale(0.88); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes nlSeedPulse {
+  0%   { opacity: 0; transform: scale(0.2); stroke-width: 18; }
+  35%  { opacity: 0.9; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(2.8); stroke-width: 2; }
+}
+
+@keyframes nlLotusRise {
+  0%   { opacity: 0; transform: translateY(90px) scaleY(0.5) scaleX(0.8); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes nlLotusUnfoldL {
+  0%   { opacity: 0; transform: rotate(26deg) scale(0.55); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes nlLotusUnfoldWideL {
+  0%   { opacity: 0; transform: rotate(38deg) scale(0.5); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes nlLotusUnfoldR {
+  0%   { opacity: 0; transform: rotate(-30deg) scale(0.55); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes nlWaterRing {
+  0%   { opacity: 0.85; transform: scale(0.15); stroke-width: 14; }
+  100% { opacity: 0; transform: scale(2.4); stroke-width: 1; }
+}
+
+@keyframes nlWaveElastic {
+  0%   { opacity: 0; transform: translateY(80px) scale(0.65); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes nlWaveBob {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes nlVortexLo {
+  0%   { opacity: 0; transform: translate(-220px, 160px) rotate(-55deg) scale(0.35); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes nlVortexLu {
+  0%   { opacity: 0; transform: translate(-240px, -160px) rotate(60deg) scale(0.35); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes nlVortexCl {
+  0%   { opacity: 0; transform: translate(-120px, -240px) rotate(-45deg) scale(0.4); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes nlVortexRp {
+  0%   { opacity: 0; transform: translate(240px, -130px) rotate(65deg) scale(0.35); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes nlVortexCrk {
+  0%   { opacity: 0; transform: translate(160px, 220px) rotate(-50deg) scale(0.4); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes nlVortexImpact {
+  0%   { opacity: 0.9; transform: scale(0.4); stroke-width: 16; }
+  100% { opacity: 0; transform: scale(2.3); stroke-width: 1; }
+}
+
+@keyframes nlImpactBounce {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.06); }
+  70%  { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+@keyframes nlNeonFillPulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.95; }
+}
+
+@keyframes nlNeonTrace {
+  0%   { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1000; }
+}
+
+@keyframes nlBreatheFloat {
+  0%   { transform: translateY(0px); }
+  100% { transform: translateY(-12px); }
+}
+
+@keyframes nlSwayL {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+@keyframes nlSwayR {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(2.2deg); }
+}
+
+@keyframes nlShimmerSweep {
+  0%   { opacity: 0; transform: translate(-650px, -650px); }
+  20%  { opacity: 1; }
+  50%  { opacity: 1; transform: translate(650px, 650px); }
+  100% { opacity: 0; transform: translate(650px, 650px); }
+}

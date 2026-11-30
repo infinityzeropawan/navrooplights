@@ -6,7 +6,7 @@ import RoomScene from '../components/scene/RoomScene.jsx';
 import FixtureForm from './FixtureForm.jsx';
 import '../styles/admin.css';
 
-export default function AdminPanel() {
+export default function AdminPanel({ onLogout }) {
   const draft = useStore((s) => s.draft);
   const updateDraft = useStore((s) => s.updateDraft);
   const addDraftFixture = useStore((s) => s.addDraftFixture);
@@ -100,16 +100,21 @@ export default function AdminPanel() {
     <div className="admin-layout">
       <header className="admin-header">
         <div className="admin-header__left">
-          <a href="#/" className="btn btn--ghost btn--sm">
+          <a href="/" className="btn btn--ghost btn--sm">
             ← Storefront
           </a>
           <div className="admin-header__brand">
-            <h2>Lumière Atelier</h2>
+            <h2>NavRoop Lights</h2>
             <span className="badge badge--gold">Admin & Design Studio</span>
           </div>
         </div>
 
         <div className="admin-header__actions">
+          {onLogout && (
+            <button type="button" className="btn btn--ghost btn--sm" onClick={onLogout}>
+              Sign Out
+            </button>
+          )}
           <button type="button" className="btn btn--ghost btn--sm" onClick={handleExport}>
             Export JSON
           </button>

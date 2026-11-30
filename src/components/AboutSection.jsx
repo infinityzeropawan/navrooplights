@@ -1,4 +1,4 @@
-import BrandLogo from './BrandLogo.jsx';
+import AnimatedLogo from './AnimatedLogo.jsx';
 
 export default function AboutSection() {
   return (
@@ -39,7 +39,7 @@ export default function AboutSection() {
             <div className="about-visual__glow" aria-hidden="true" />
             <div className="about-visual__beam" aria-hidden="true" />
             <div className="about-visual__center">
-              <BrandLogo dark size={54} />
+              <AnimatedLogo mode="lotus" triggerOnView showWordmark dark size={110} />
               <p className="about-visual__caption">
                 Precision Optics · DALI &amp; 0-10V Dimming · 5-Year Warranty
               </p>

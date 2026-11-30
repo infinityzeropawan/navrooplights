@@ -1,8 +1,13 @@
+import AnimatedLogo from './AnimatedLogo.jsx';
+
 export default function VisionSection() {
   return (
     <section className="vision-section">
       <div className="container">
         <div className="section-header">
+          <div style={{ marginBottom: '0.85rem', display: 'flex', justifyContent: 'center' }}>
+            <AnimatedLogo mode="vortex" triggerOnView size={54} />
+          </div>
           <p className="eyebrow">Architectural Lighting Range</p>
           <h2>Your Vision, Brought to Light</h2>
           <p className="lead" style={{ margin: '0.75rem auto 0' }}>

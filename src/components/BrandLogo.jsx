@@ -1,11 +1,18 @@
-export default function BrandLogo({ dark = false, size = 40 }) {
+import AnimatedLogo from './AnimatedLogo.jsx';
+
+export default function BrandLogo({
+  dark = false,
+  size = 40,
+  mode = 'shimmer',
+  triggerOnView = false,
+}) {
   return (
     <span className="brand-lockup">
-      <img
-        src="/images/logo-symbol.png"
-        alt="NavRoop Lights"
-        className="brand__img"
-        style={{ height: `${size}px`, width: 'auto' }}
+      <AnimatedLogo
+        mode={mode}
+        size={size}
+        triggerOnView={triggerOnView}
+        dark={dark}
       />
       <span className="brand__text">
         <span className="brand__name" style={dark ? { color: '#ffffff' } : undefined}>

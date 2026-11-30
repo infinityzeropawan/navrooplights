@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <a href="#/" className="brand" aria-label="NavRoop Lights home">
-              <BrandLogo dark size={40} />
+              <BrandLogo dark size={42} mode="ripple" triggerOnView />
             </a>
             <p>
               Architectural LED lights, commercial profiles, outdoor facade fixtures, and luxury chandeliers. Varanasi based · Pan-India delivery.
@@ -41,7 +41,6 @@ export default function Footer() {
               <li><a href="#/showroom">Interactive Showroom</a></li>
               <li><a href="#/about">About NavRoop Lights</a></li>
               <li><a href="#/insights">Lighting Insights</a></li>
-              <li><a href="#/admin">Admin Panel</a></li>
             </ul>
           </div>
 
