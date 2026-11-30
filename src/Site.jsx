@@ -33,6 +33,33 @@ export default function Site() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [route]);
 
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      'main > section:not(.hero-banner), .pillar-card, .cat-card, .project-card, .brand-card, .vision-card, .testimonial-card'
+    );
+    if (!targets.length) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    targets.forEach((el) => {
+      el.classList.add('reveal-slide');
+      obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, [route]);
+
   const renderPage = () => {
     if (route.startsWith('/product/')) {
       const id = decodeURIComponent(route.slice('/product/'.length));

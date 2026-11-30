@@ -2660,3 +2660,65 @@
   gap: 1rem;
   flex-wrap: wrap;
 }
+
+
+/* ===== Smooth Scroll-Reveal Sliding & Image Motion Effects ===== */
+.reveal-slide {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-slide.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered card slide entrance inside grids */
+.pillar-card.reveal-slide:nth-child(2),
+.cat-card.reveal-slide:nth-child(2),
+.project-card.reveal-slide:nth-child(2),
+.brand-card.reveal-slide:nth-child(2),
+.vision-card.reveal-slide:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.pillar-card.reveal-slide:nth-child(3),
+.cat-card.reveal-slide:nth-child(3),
+.project-card.reveal-slide:nth-child(3),
+.brand-card.reveal-slide:nth-child(3),
+.vision-card.reveal-slide:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+/* Subtle architectural pan on Hero backdrop */
+.hero-banner__backdrop {
+  animation: heroBackdropPan 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroBackdropPan {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.06) translate3d(-1.5%, -1%, 0); }
+}
+
+/* Smooth image hover slide & zoom on Pillars, Categories & Projects */
+.pillar-card__media img,
+.cat-card__media img,
+.project-card__media img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+}
+
+.pillar-card:hover .pillar-card__media img,
+.cat-card:hover .cat-card__media img,
+.project-card:hover .project-card__media img {
+  transform: scale(1.06);
+  filter: brightness(1.06);
+}
+
+[data-motion="reduced"] .reveal-slide {
+  opacity: 1 !important;
+  transform: none !important;
+}
