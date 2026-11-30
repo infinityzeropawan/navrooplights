@@ -3,10 +3,10 @@ import { useStore } from '../store/useStore.js';
 import FixturePreview from './scene/FixturePreview.jsx';
 
 const SHOWCASE_IDS = [
-  'fx-ribbon-inara-01',
-  'fx-sconce-brass-01',
-  'fx-arch-halo-01',
-  'fx-prof-skyline-01',
+  'fx-chand-crystal-01',
+  'fx-wall-deco-01',
+  'fx-ind-recess-02',
+  'fx-lin-susp-01',
 ];
 
 export default function DayNightCompareSection() {
@@ -103,7 +103,7 @@ export default function DayNightCompareSection() {
         >
           {/* Bottom Layer: LIGHTS ON (Night / Evening) */}
           <div className="daynight-layer daynight-layer--on">
-            {active.id === 'fx-ribbon-inara-01' ? (
+            {active.id === 'fx-chand-crystal-01' ? (
               <img src="/images/chandelier-on.jpg" alt={`${active.name} — Lights On`} className="daynight-photo" />
             ) : (
               <FixturePreview fixture={active} on={true} daylight={false} />
@@ -116,7 +116,7 @@ export default function DayNightCompareSection() {
             className="daynight-layer daynight-layer--off"
             style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
           >
-            {active.id === 'fx-ribbon-inara-01' ? (
+            {active.id === 'fx-chand-crystal-01' ? (
               <img src="/images/chandelier-off.jpg" alt={`${active.name} — Lights Off`} className="daynight-photo" />
             ) : (
               <FixturePreview fixture={active} on={false} daylight={true} />
