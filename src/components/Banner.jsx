@@ -31,11 +31,11 @@ export default function Banner() {
           </p>
 
           <div className="hero-banner__actions hero-stagger-5">
-            <a href="#/products" className="btn btn--primary btn--lg">
-              Explore Lighting Collection →
+            <a href="#/products" className="btn btn--primary">
+              Explore Collection →
             </a>
-            <a href="#/showroom" className="btn btn--outline-light btn--lg">
-              Open Live Simulator
+            <a href="#/showroom" className="btn btn--outline-light">
+              Live Simulator
             </a>
           </div>
         </div>
@@ -45,7 +45,7 @@ export default function Banner() {
             <div className="hero-logo-stage__glow" aria-hidden="true" />
             <AnimatedLogo
               mode={current.id}
-              size={175}
+              size={130}
               showWordmark
               dark
             />
