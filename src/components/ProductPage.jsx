@@ -15,15 +15,21 @@ const CCT_SWATCHES = [
 ];
 
 const SPACES_BY_CAT = {
-  indoor: ['Residential Projects', 'Retail Store', 'Hospitality Spaces', 'Offices', 'Art Galleries', 'Healthcare & Wellness'],
-  outdoor: ['Villa Facades', 'Hotels & Resorts', 'Landscape & Pathways', 'Driveways & Courtyards', 'Commercial Exteriors'],
-  profiles: ['Corporate Offices', 'Luxury Dining', 'Showrooms', 'Conference Rooms', 'Architectural Coves'],
+  chandeliers: ['Luxury Villas', 'Double-Height Foyers', 'Dining Rooms', 'Hotel Lobbies', 'Lounges'],
+  indoor: ['Residential Projects', 'Living Rooms', 'Art Galleries', 'Retail Boutiques', 'Hospitality'],
+  track: ['Modern Living', 'Showrooms', 'Art Galleries', 'Studios & Offices', 'Retail Displays'],
+  linear: ['Corporate Offices', 'Luxury Dining', 'Architectural Coves', 'Showrooms', 'Corridors'],
+  outdoor: ['Villa Facades', 'Hotels & Resorts', 'Landscape & Pathways', 'Driveways', 'Commercial Exteriors'],
+  commercial: ['Corporate Offices', 'Retail Showrooms', 'Warehouses & Factories', 'Hospitals', 'Street & Parking'],
 };
 
 const CATEGORY_LABEL = {
-  indoor: 'Indoor Collection',
-  outdoor: 'Outdoor Collection',
-  profiles: 'Architectural Profiles',
+  chandeliers: 'Chandeliers & Decorative Lights',
+  indoor: 'Indoor Lights',
+  track: 'Track & Magnetic Lights',
+  linear: 'Linear & Profile Lights',
+  outdoor: 'Outdoor Lights',
+  commercial: 'Commercial & Industrial Lights',
 };
 
 export default function ProductPage({ productId }) {
@@ -138,8 +144,26 @@ export default function ProductPage({ productId }) {
         </nav>
 
         <div className="pdp-grid">
-          {/* Left Column: Visual Gallery + Interactive Optical View */}
+          {/* Left Column: Real Product Photo + Optical Preview */}
           <div className="pdp-left">
+            <div
+              className={`pdp-hero-photo${modelLit ? ' is-lit' : ''} optical-${f.category === 'chandeliers' ? 'crystal' : f.category === 'linear' ? 'linear' : f.category === 'outdoor' ? 'outdoor' : f.category === 'commercial' ? 'commercial' : 'beam'}`}
+              style={{ '--beam-color': kelvinVar(selectedTemp) }}
+            >
+              <img src={f.image} alt={f.name} className="pdp-hero-photo__img" />
+              <span className="card__optical-overlay" aria-hidden="true" />
+              <button
+                type="button"
+                className="switch switch--overlay"
+                role="switch"
+                aria-checked={modelLit}
+                onClick={() => setModelLit((v) => !v)}
+              >
+                <span className="switch__track"><span className="switch__thumb" /></span>
+                <span>{modelLit ? `${selectedTemp}K Lit` : 'Off'}</span>
+              </button>
+            </div>
+
             <div className="pdp-gallery">
               <div className="pdp-tile">
                 <FixturePreview fixture={activeFixture} on={false} daylight={true} />
@@ -147,15 +171,7 @@ export default function ProductPage({ productId }) {
               </div>
               <div className="pdp-tile">
                 <FixturePreview fixture={activeFixture} on={true} daylight={false} />
-                <span className="pdp-tile__label">{selectedTemp}K · Lit</span>
-              </div>
-              <div className="pdp-tile">
-                <FixturePreview fixture={{ ...f, colorTemp: 2700 }} on={true} daylight={false} />
-                <span className="pdp-tile__label">2700K Warm</span>
-              </div>
-              <div className="pdp-tile">
-                <FixturePreview fixture={{ ...f, colorTemp: 4000 }} on={true} daylight={false} />
-                <span className="pdp-tile__label">4000K Neutral</span>
+                <span className="pdp-tile__label">{selectedTemp}K · Beam</span>
               </div>
             </div>
 
@@ -167,24 +183,21 @@ export default function ProductPage({ productId }) {
                 aria-expanded={modelOpen}
                 onClick={() => setModelOpen((v) => !v)}
               >
-                <span>Interactive Optical Preview</span>
+                <span>Technical Specifications Sheet</span>
                 <span>{modelOpen ? '×' : '+'}</span>
               </button>
               {modelOpen && (
-                <div className="pdp-accordion__body">
-                  <div className="pdp-optical-stage">
-                    <FixturePreview fixture={activeFixture} on={modelLit} daylight={!modelLit} />
-                    <button
-                      type="button"
-                      className="switch switch--overlay"
-                      role="switch"
-                      aria-checked={modelLit}
-                      onClick={() => setModelLit((v) => !v)}
-                    >
-                      <span className="switch__track"><span className="switch__thumb" /></span>
-                      <span>{modelLit ? 'Lights On' : 'Lights Off'}</span>
-                    </button>
-                  </div>
+                <div className="pdp-accordion__body" style={{ padding: '1rem 1.25rem' }}>
+                  <dl className="pdp-spec-table">
+                    <div><dt>Wattage</dt><dd>{selectedWatt} W</dd></div>
+                    <div><dt>Dimensions / Cutout</dt><dd>{f.specs.dimensions || 'Standard'}</dd></div>
+                    <div><dt>Colour Temp (CCT)</dt><dd>{selectedTemp}K (2700K–6000K)</dd></div>
+                    <div><dt>Luminous Flux</dt><dd>{f.specs.lumens} lm</dd></div>
+                    <div><dt>CRI</dt><dd>Ra ≥ {f.specs.cri}</dd></div>
+                    <div><dt>Beam Angle</dt><dd>{f.beamAngle}°</dd></div>
+                    <div><dt>IP Protection</dt><dd>{f.specs.ipRating || 'IP20'}</dd></div>
+                    <div><dt>Body Finish</dt><dd>{f.specs.finish || 'Architectural Grade'}</dd></div>
+                  </dl>
                 </div>
               )}
             </div>

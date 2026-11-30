@@ -27,10 +27,12 @@ export default function Footer() {
           <div className="site-footer__col">
             <h4>Collections</h4>
             <ul>
-              <li><a href="#/indoor">Indoor Collection</a></li>
-              <li><a href="#/outdoor">Outdoor Collection</a></li>
-              <li><a href="#/profiles">Architectural Profiles</a></li>
-              <li><a href="#/products">All Products</a></li>
+              <li><a href="#/chandeliers">Chandeliers &amp; Decorative</a></li>
+              <li><a href="#/indoor">Indoor Lights</a></li>
+              <li><a href="#/track">Track &amp; Magnetic</a></li>
+              <li><a href="#/linear">Linear &amp; Profiles</a></li>
+              <li><a href="#/outdoor">Outdoor Lights</a></li>
+              <li><a href="#/commercial">Commercial &amp; Industrial</a></li>
             </ul>
           </div>
 
@@ -39,8 +41,9 @@ export default function Footer() {
             <ul>
               <li><a href="#/">Home</a></li>
               <li><a href="#/showroom">Interactive Showroom</a></li>
-              <li><a href="#/about">About NavRoop Lights</a></li>
-              <li><a href="#/insights">Lighting Insights</a></li>
+              <li><a href="#/brands">Our Brands</a></li>
+              <li><a href="#/projects">Projects</a></li>
+              <li><a href="#/contact">Contact Us</a></li>
             </ul>
           </div>
 

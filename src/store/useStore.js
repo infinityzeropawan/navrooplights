@@ -3,7 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import seed from '../data/fixtures.json';
 import { normalizeFixture, createFixture } from '../data/schema.js';
 
-const STORAGE_KEY = 'navroop-lights-v8';
+const STORAGE_KEY = 'navroop-lights-v9';
 const seedFixtures = () => seed.fixtures.map(normalizeFixture);
 const publishedIds = (list) => new Set(list.filter((f) => f.published).map((f) => f.id));
 let toastTimer;

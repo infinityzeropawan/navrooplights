@@ -1,15 +1,20 @@
 import { useEffect } from 'react';
 import { useHashRoute } from './hooks/useHashRoute.js';
+import { CATEGORY_BY_ID } from './data/categories.js';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Banner from './components/Banner.jsx';
-import VisionSection from './components/VisionSection.jsx';
+import PillarsSection from './components/PillarsSection.jsx';
 import DayNightCompareSection from './components/DayNightCompareSection.jsx';
+import VisionSection from './components/VisionSection.jsx';
 import LightingCategoriesSection from './components/LightingCategoriesSection.jsx';
 import AboutSection from './components/AboutSection.jsx';
 import RoomSection from './components/RoomSection.jsx';
 import ProductSection from './components/ProductSection.jsx';
 import ProductPage from './components/ProductPage.jsx';
+import BrandsSection from './components/BrandsSection.jsx';
+import ProjectsSection from './components/ProjectsSection.jsx';
+import ContactSection from './components/ContactSection.jsx';
 import ClientsSection from './components/ClientsSection.jsx';
 import TestimonialsSection from './components/TestimonialsSection.jsx';
 import InsightsSection from './components/InsightsSection.jsx';
@@ -32,21 +37,44 @@ export default function Site() {
       const id = decodeURIComponent(route.slice('/product/'.length));
       return <ProductPage productId={id} />;
     }
-    if (route === '/indoor') {
-      return <ProductSection initialTab="indoor" pageTitle="Indoor Collection" pageEyebrow="Downlights · Spotlights · Magnetic Track" />;
+
+    const catKey = route.replace(/^\//, '');
+    if (CATEGORY_BY_ID[catKey]) {
+      const cat = CATEGORY_BY_ID[catKey];
+      return (
+        <ProductSection
+          initialTab={cat.id}
+          pageTitle={cat.title}
+          pageEyebrow={cat.eyebrow}
+        />
+      );
     }
-    if (route === '/outdoor') {
-      return <ProductSection initialTab="outdoor" pageTitle="Outdoor Collection" pageEyebrow="Facade · Wall · In-Ground · Bollards" />;
-    }
+
     if (route === '/profiles') {
-      return <ProductSection initialTab="profiles" pageTitle="Architectural Profiles" pageEyebrow="Suspended · Recessed · Surface · Rings" />;
+      return (
+        <ProductSection
+          initialTab="linear"
+          pageTitle={CATEGORY_BY_ID.linear.title}
+          pageEyebrow={CATEGORY_BY_ID.linear.eyebrow}
+        />
+      );
     }
+
     if (route === '/products') {
-      return <ProductSection initialTab="all" pageTitle="All Products" pageEyebrow="Complete Architectural Lighting Catalogue" />;
+      return (
+        <ProductSection
+          initialTab="all"
+          pageTitle="All Products"
+          pageEyebrow="Decorative · Architectural · Commercial"
+        />
+      );
     }
-    if (route === '/showroom') {
-      return <RoomSection />;
-    }
+
+    if (route === '/showroom') return <RoomSection />;
+    if (route === '/brands') return <BrandsSection />;
+    if (route === '/projects') return <ProjectsSection />;
+    if (route === '/contact') return <ContactSection />;
+
     if (route === '/about') {
       return (
         <>
@@ -56,18 +84,21 @@ export default function Site() {
         </>
       );
     }
-    if (route === '/insights') {
-      return <InsightsSection />;
-    }
+
+    if (route === '/insights') return <InsightsSection />;
 
     // Default Home Page ('/')
     return (
       <>
         <Banner />
+        <PillarsSection />
         <DayNightCompareSection />
         <VisionSection />
         <LightingCategoriesSection />
         <RoomSection />
+        <ProjectsSection />
+        <BrandsSection />
+        <AboutSection />
         <ClientsSection />
         <TestimonialsSection />
       </>

@@ -11,6 +11,13 @@ const CCT_PRESETS = [
   { label: '6000K Daylight', value: 6000 },
 ];
 
+const SHOWROOM_SECTIONS = [
+  { id: 'all', label: 'All Showroom', sub: 'Complete Studio' },
+  { id: 'decorative', label: 'Decorative Lighting', sub: 'Chandeliers, Pendant & Wall Lights' },
+  { id: 'architectural', label: 'Architectural Lighting', sub: 'COB, Magnetic, Track, Linear & Profiles' },
+  { id: 'commercial', label: 'Commercial Lighting', sub: 'Panel, Office, Retail & Industrial Lights' },
+];
+
 export default function RoomSection() {
   const fixtures = useStore((s) => s.fixtures);
   const lit = useStore((s) => s.lit);
@@ -18,7 +25,12 @@ export default function RoomSection() {
   const setAll = useStore((s) => s.setAll);
   const [dimmer, setDimmer] = useState(100);
   const [tempOverride, setTempOverride] = useState(null);
-  const published = useMemo(() => fixtures.filter((f) => f.published && f.inScene !== false), [fixtures]);
+  const [pillar, setPillar] = useState('all');
+  const allScene = useMemo(() => fixtures.filter((f) => f.published && f.inScene !== false), [fixtures]);
+  const published = useMemo(
+    () => (pillar === 'all' ? allScene : allScene.filter((f) => f.pillar === pillar)),
+    [allScene, pillar]
+  );
   const anyOn = published.some((f) => lit[f.id]);
   const viewportRef = useRef(null);
 
@@ -32,11 +44,27 @@ export default function RoomSection() {
     <section id="scene" className="room-section" aria-labelledby="scene-title">
       <div className="container">
         <div className="section-head">
-          <p className="eyebrow">Interactive Lighting Studio</p>
+          <p className="eyebrow">Interactive 3-Zone Showroom</p>
           <h2 id="scene-title">Test Fixtures &amp; Optics in Real-Time</h2>
           <p className="lead">
-            Click any downlight, linear profile, or statement piece in the room to switch it on. Tune master dimming and colour temperature (CCT) to preview how light transforms the space.
+            Switch between Decorative, Architectural, and Commercial lighting zones. Click any fixture to illuminate it and tune dimming &amp; colour temperature (CCT).
           </p>
+        </div>
+
+        <div className="showroom-pillars" role="tablist" aria-label="Showroom sections">
+          {SHOWROOM_SECTIONS.map((sec) => (
+            <button
+              key={sec.id}
+              type="button"
+              role="tab"
+              aria-selected={pillar === sec.id}
+              className={`showroom-pillar-btn${pillar === sec.id ? ' is-active' : ''}`}
+              onClick={() => setPillar(sec.id)}
+            >
+              <strong>{sec.label}</strong>
+              <span>{sec.sub}</span>
+            </button>
+          ))}
         </div>
 
         <div className="room-frame">

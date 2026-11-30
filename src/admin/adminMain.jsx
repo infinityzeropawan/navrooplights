@@ -10,3 +10,4 @@ createRoot(document.getElementById('admin-root')).render(
     <AdminGate />
   </React.StrictMode>
 );
+

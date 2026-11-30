@@ -2263,3 +2263,354 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ===== Real Product Photo + Accurate Optical Lighting Animations ===== */
+.card__preview--photo,
+.pdp-hero-photo {
+  position: relative;
+  overflow: hidden;
+  background: #0d161f;
+  aspect-ratio: 4 / 3;
+}
+
+.pdp-hero-photo {
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.card__photo,
+.pdp-hero-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+}
+
+.card__preview--photo:hover .card__photo {
+  transform: scale(1.035);
+}
+
+.card__preview--photo.is-lit .card__photo,
+.pdp-hero-photo.is-lit .pdp-hero-photo__img {
+  filter: brightness(1.08) contrast(1.04);
+}
+
+.card__optical-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: screen;
+}
+
+.is-lit .card__optical-overlay {
+  opacity: 1;
+}
+
+/* 1. Architectural Downlight / Track / Spot Beam Cone */
+.optical-beam .card__optical-overlay {
+  background: radial-gradient(
+    ellipse 55% 85% at 50% 18%,
+    rgb(var(--beam-color, 255 213 153) / 0.55) 0%,
+    rgb(var(--beam-color, 255 213 153) / 0.18) 48%,
+    transparent 78%
+  );
+}
+
+/* 2. Crystal Chandelier Warm Halo & Gentle Shimmer */
+.optical-crystal .card__optical-overlay {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(var(--beam-color, 255 213 153) / 0.58) 0%,
+    rgb(var(--beam-color, 255 213 153) / 0.2) 45%,
+    transparent 76%
+  );
+}
+
+.optical-crystal.is-lit .card__optical-overlay {
+  animation: opticalBreathe 3.6s ease-in-out infinite alternate;
+}
+
+/* 3. Linear & Profile Uniform Continuous Wash */
+.optical-linear .card__optical-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 12%,
+    rgb(var(--beam-color, 255 241 219) / 0.48) 46%,
+    rgb(var(--beam-color, 255 241 219) / 0.16) 76%,
+    transparent 96%
+  );
+}
+
+/* 4. Outdoor Up-Down Facade & Pathway Wash */
+.optical-outdoor .card__optical-overlay {
+  background:
+    radial-gradient(ellipse 46% 42% at 50% 22%, rgb(var(--beam-color, 255 213 153) / 0.5) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 45% at 50% 82%, rgb(var(--beam-color, 255 213 153) / 0.45) 0%, transparent 75%);
+}
+
+/* 5. Commercial Wide-Angle Uniform Illumination */
+.optical-commercial .card__optical-overlay {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 35%,
+    rgb(var(--beam-color, 255 241 219) / 0.46) 0%,
+    rgb(var(--beam-color, 255 241 219) / 0.15) 60%,
+    transparent 85%
+  );
+}
+
+@keyframes opticalBreathe {
+  0% { opacity: 0.78; }
+  100% { opacity: 1; }
+}
+
+/* ===== 3 Equal Pillars Section ===== */
+.pillars-section {
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+  background: var(--bg-cream);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.pillar-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0d161f;
+}
+
+.pillar-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pillar-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(7, 16, 26, 0.72) 100%);
+}
+
+.pillar-card__tag {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 1rem;
+  right: 1rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f4d38a;
+  letter-spacing: 0.04em;
+}
+
+.pillar-card__body {
+  padding: 1.35rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pillar-card__body h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.pillar-card__body p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.1rem;
+}
+
+.pillar-card__actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* ===== Showroom 3-Zone Tabs ===== */
+.showroom-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.showroom-pillar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.showroom-pillar-btn strong {
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.showroom-pillar-btn span {
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.showroom-pillar-btn.is-active {
+  background: rgba(42, 157, 143, 0.22);
+  border-color: var(--teal-light);
+  box-shadow: 0 8px 24px rgba(42, 157, 143, 0.2);
+}
+
+/* ===== Brands, Projects & Contact Sections ===== */
+.brands-section,
+.projects-section,
+.contact-section {
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+}
+
+.brands-section {
+  background: var(--bg-cream);
+}
+
+.brands-grid,
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.contact-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.brand-card,
+.contact-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.project-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0d161f;
+  overflow: hidden;
+}
+
+.project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card__body {
+  padding: 1.35rem 1.5rem;
+}
+
+.project-card__body h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.project-card__body p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Technical Spec Table in ProductPage */
+.pdp-spec-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 1.25rem;
+  margin: 0;
+}
+
+.pdp-spec-table > div {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+}
+
+.pdp-spec-table dt {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.pdp-spec-table dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .pillars-grid,
+  .brands-grid,
+  .showroom-pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .pillars-grid,
+  .brands-grid,
+  .projects-grid,
+  .contact-grid,
+  .showroom-pillars,
+  .pdp-spec-table {
+    grid-template-columns: 1fr;
+  }
+}

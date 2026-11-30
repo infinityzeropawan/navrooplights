@@ -163,11 +163,11 @@ export const FIXTURE_TYPES = {
 };
 
 export const GLOW_STYLES = {
-  steady: 'Steady',
-  breathe: 'Breathe',
-  pulse: 'Pulse',
-  flicker: 'Candle flicker',
-  sparkle: 'Crystal sparkle',
+  steady: 'Steady Optical Beam',
+  breathe: 'Soft Ambient Glow',
+  pulse: 'Linear Uniform Glow',
+  flicker: 'Warm Accent Glow',
+  sparkle: 'Crystal Shimmer',
 };
 
 const clamp = (v, min, max) => {
@@ -178,20 +178,53 @@ const clamp = (v, min, max) => {
 const uid = (type) =>
   `fx-${type.slice(0, 4)}-${(globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)).slice(0, 8)}`;
 
+const CATEGORY_TO_PILLAR = {
+  chandeliers: 'decorative',
+  indoor: 'architectural',
+  track: 'architectural',
+  linear: 'architectural',
+  outdoor: 'architectural',
+  commercial: 'commercial',
+};
+
+const DEFAULT_IMAGE_BY_CAT = {
+  chandeliers: '/images/products/chandelier-crystal.jpg',
+  indoor: '/images/products/indoor-cob-downlight.jpg',
+  track: '/images/products/track-magnetic.jpg',
+  linear: '/images/products/linear-profile.jpg',
+  outdoor: '/images/products/outdoor-facade-bollard.jpg',
+  commercial: '/images/products/commercial-panel-linear.jpg',
+};
+
 /** Coerce any (possibly partial / imported / outdated) object into a valid fixture. */
 export function normalizeFixture(raw = {}) {
   const type = FIXTURE_TYPES[raw.type] ? raw.type : 'architectural';
   const T = FIXTURE_TYPES[type];
+  const category = String(
+    raw.category ||
+      (type === 'commercial'
+        ? 'linear'
+        : type === 'magnetic_track'
+          ? 'track'
+          : type === 'wall_updown' || type === 'inground' || type === 'bollard'
+            ? 'outdoor'
+            : type.includes('chandelier') || type === 'wall_sconce'
+              ? 'chandeliers'
+              : 'indoor')
+  );
+  const pillar = String(raw.pillar || CATEGORY_TO_PILLAR[category] || 'architectural');
   return {
     id: String(raw.id || uid(type)),
     name: String(raw.name || `New ${T.label} light`).slice(0, 80),
     sku: String(raw.sku || ''),
     type,
-    category: String(raw.category || (type === 'commercial' ? 'profiles' : (type === 'wall_updown' || type === 'inground' || type === 'bollard') ? 'outdoor' : 'indoor')),
+    pillar,
+    category,
     subCategory: String(raw.subCategory || T.label),
+    image: String(raw.image || DEFAULT_IMAGE_BY_CAT[category] || '/images/products/indoor-cob-downlight.jpg'),
     inScene: raw.inScene !== false,
     price: clamp(raw.price ?? 0, 0, 1e7),
-    currency: raw.currency || 'USD',
+    currency: raw.currency || 'INR',
     description: String(raw.description || ''),
     position: {
       x: clamp(raw.position?.x ?? 50, 0, 100),
@@ -208,6 +241,7 @@ export function normalizeFixture(raw = {}) {
       cri: clamp(raw.specs?.cri ?? 90, 0, 100),
       finish: String(raw.specs?.finish ?? ''),
       dimensions: String(raw.specs?.dimensions ?? ''),
+      ipRating: String(raw.specs?.ipRating ?? (category === 'outdoor' ? 'IP65' : 'IP20')),
     },
     published: raw.published !== false,
   };

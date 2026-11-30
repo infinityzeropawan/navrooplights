@@ -1,8 +1,15 @@
 import { memo, useState } from 'react';
 import { useStore } from '../store/useStore.js';
-import { FIXTURE_TYPES, GLOW_STYLES } from '../data/schema.js';
+import { kelvinVar } from '../lib/color.js';
 import { formatPrice } from '../lib/format.js';
-import FixturePreview from './scene/FixturePreview.jsx';
+
+function getOpticalMode(f) {
+  if (f.category === 'chandeliers') return 'crystal';
+  if (f.category === 'linear') return 'linear';
+  if (f.category === 'outdoor') return 'outdoor';
+  if (f.category === 'commercial') return 'commercial';
+  return 'beam';
+}
 
 function ProductCard({ fixture: f, index, inSelection }) {
   const [hover, setHover] = useState(false);
@@ -12,16 +19,24 @@ function ProductCard({ fixture: f, index, inSelection }) {
   const removeFromSelection = useStore((s) => s.removeFromSelection);
   const on = hover || forced || roomLit;
   const productUrl = `#/product/${encodeURIComponent(f.id)}`;
+  const opticalMode = getOpticalMode(f);
 
   return (
     <article className="card" style={{ '--i': Math.min(index, 8) }}>
       <div
-        className="card__preview"
+        className={`card__preview card__preview--photo${on ? ' is-lit' : ''} optical-${opticalMode}`}
+        style={{ '--beam-color': kelvinVar(f.colorTemp) }}
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
         onPointerLeave={() => setHover(false)}
       >
         <a href={productUrl} className="card__preview-link" aria-label={`View specifications for ${f.name}`}>
-          <FixturePreview fixture={f} on={on} />
+          <img
+            src={f.image}
+            alt={f.name}
+            loading="lazy"
+            className="card__photo"
+          />
+          <span className="card__optical-overlay" aria-hidden="true" />
         </a>
         <button
           type="button"
@@ -38,12 +53,15 @@ function ProductCard({ fixture: f, index, inSelection }) {
 
       <div className="card__body">
         <div className="card__meta">
-          <span className="chip">{FIXTURE_TYPES[f.type].label}</span>
-          <span className="muted small">{f.colorTemp}K · {f.specs.lumens} lm · {GLOW_STYLES[f.glowStyle]}</span>
+          <span className="chip">{f.subCategory}</span>
+          <span className="muted small">{f.specs.wattage}W · {f.colorTemp}K · {f.specs.ipRating || 'IP20'}</span>
         </div>
         <h3 className="card__title">
           <a href={productUrl} className="card__title-link">{f.name}</a>
         </h3>
+        <p className="muted small" style={{ margin: '0.2rem 0 0.45rem' }}>
+          {f.specs.dimensions} · {f.specs.lumens} lm · CRI {f.specs.cri}+
+        </p>
         <p className="card__price">{formatPrice(f.price, f.currency)}</p>
       </div>
 
