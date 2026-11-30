@@ -2,14 +2,8 @@ import { useState } from 'react';
 import { useStore } from '../store/useStore.js';
 import BrandLogo from './BrandLogo.jsx';
 
-const TOP_LINKS = [
-  { href: '#/', label: 'Home', match: '/' },
-  { href: '#/brands', label: 'Our Brands', match: '/brands' },
-  { href: '#/projects', label: 'Projects', match: '/projects' },
-  { href: '#/contact', label: 'Contact Us', match: '/contact' },
-];
-
-const CATEGORY_LINKS = [
+const PRODUCT_OPTIONS = [
+  { href: '#/products', label: 'All Products', match: '/products' },
   { href: '#/chandeliers', label: 'Chandeliers & Decorative', match: '/chandeliers' },
   { href: '#/indoor', label: 'Indoor Lights', match: '/indoor' },
   { href: '#/track', label: 'Track & Magnetic', match: '/track' },
@@ -17,6 +11,8 @@ const CATEGORY_LINKS = [
   { href: '#/outdoor', label: 'Outdoor Lights', match: '/outdoor' },
   { href: '#/commercial', label: 'Commercial & Industrial', match: '/commercial' },
 ];
+
+const PRODUCT_MATCHES = new Set(PRODUCT_OPTIONS.map((p) => p.match));
 
 export default function Header({ currentRoute = '/' }) {
   const count = useStore((s) => s.cart.reduce((n, i) => n + i.qty, 0));
@@ -31,16 +27,54 @@ export default function Header({ currentRoute = '/' }) {
         </a>
 
         <nav className="site-nav" aria-label="Primary">
-          {TOP_LINKS.map((item) => (
+          <a
+            href="#/"
+            aria-current={currentRoute === '/' ? 'page' : undefined}
+            className={currentRoute === '/' ? 'is-active' : undefined}
+          >
+            Home
+          </a>
+
+          <div className="nav-dropdown">
             <a
-              key={item.match}
-              href={item.href}
-              aria-current={currentRoute === item.match ? 'page' : undefined}
-              className={currentRoute === item.match ? 'is-active' : undefined}
+              href="#/products"
+              className={`nav-dropdown__trigger${PRODUCT_MATCHES.has(currentRoute) ? ' is-active' : ''}`}
+              aria-haspopup="true"
             >
-              {item.label}
+              Our Products
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </a>
-          ))}
+            <div className="nav-dropdown__menu" role="menu">
+              {PRODUCT_OPTIONS.map((opt) => (
+                <a
+                  key={opt.match}
+                  href={opt.href}
+                  role="menuitem"
+                  className={currentRoute === opt.match ? 'is-active' : undefined}
+                >
+                  {opt.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <a
+            href="#/projects"
+            aria-current={currentRoute === '/projects' ? 'page' : undefined}
+            className={currentRoute === '/projects' ? 'is-active' : undefined}
+          >
+            Projects
+          </a>
+
+          <a
+            href="#/contact"
+            aria-current={currentRoute === '/contact' ? 'page' : undefined}
+            className={currentRoute === '/contact' ? 'is-active' : undefined}
+          >
+            Contact Us
+          </a>
         </nav>
 
         <div className="site-header__actions">
@@ -71,35 +105,28 @@ export default function Header({ currentRoute = '/' }) {
         </div>
       </div>
 
-      {/* Clean Single-Row 6-Category Strip */}
-      <div className="site-catbar">
-        <nav className="container site-catbar__inner" aria-label="Lighting categories">
-          {CATEGORY_LINKS.map((item) => (
-            <a
-              key={item.match}
-              href={item.href}
-              aria-current={currentRoute === item.match ? 'page' : undefined}
-              className={currentRoute === item.match ? 'is-active' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-
       {/* Mobile Full Menu Drawer */}
       {menuOpen && (
         <nav className="site-mobile-drawer" aria-label="Mobile menu">
-          {[...TOP_LINKS.slice(0, 1), ...CATEGORY_LINKS, ...TOP_LINKS.slice(1)].map((item) => (
+          <a href="#/" className={currentRoute === '/' ? 'is-active' : undefined} onClick={() => setMenuOpen(false)}>
+            Home
+          </a>
+          {PRODUCT_OPTIONS.map((opt) => (
             <a
-              key={item.match}
-              href={item.href}
-              className={currentRoute === item.match ? 'is-active' : undefined}
+              key={opt.match}
+              href={opt.href}
+              className={currentRoute === opt.match ? 'is-active' : undefined}
               onClick={() => setMenuOpen(false)}
             >
-              {item.label}
+              {opt.label}
             </a>
           ))}
+          <a href="#/projects" className={currentRoute === '/projects' ? 'is-active' : undefined} onClick={() => setMenuOpen(false)}>
+            Projects
+          </a>
+          <a href="#/contact" className={currentRoute === '/contact' ? 'is-active' : undefined} onClick={() => setMenuOpen(false)}>
+            Contact Us
+          </a>
         </nav>
       )}
     </header>
